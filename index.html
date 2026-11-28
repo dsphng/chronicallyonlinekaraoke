@@ -67,6 +67,7 @@
     const lyricLine2 = document.querySelector("#line2");
     const lyricLine3 = document.querySelector("#line3");
     const lyricLine4 = document.querySelector("#line4");
+    var activeColor = "";
 
     var tracklist = [];
 
@@ -104,16 +105,17 @@
         await sleep(1);
         titleCard.className = "visible";
         player = new Audio(directory + "track.mp3");
-        songStart.onclick = function() {
+        songStart.addEventListener("click", function() {
             player.play();
             console.log(player);
             songLyrics(directory, player);
             songPlaying = true;
             titleCard.className = "invisible";
             lyricCard.className = "visible";
-            songStart.onclick = undefined;
-        };
-        menuButton.onclick = function() {
+            this.removeEventListener('click',arguments.callee,false);
+            activeColor = songInfo.color;
+        });
+        menuButton.addEventListener("click", function(){
             player.pause();
             document.querySelectorAll("audio").forEach(e => e.remove());
             selectWindow.className = "";
@@ -121,9 +123,8 @@
             titleCard.className = "invisible";
             lyricCard.className = "invisible";
             songPlaying = false;
-            songStart.onclick = undefined;
-            menuButton.onclick = undefined;
-        };
+            this.removeEventListener('click',arguments.callee,false);
+        });
     };
 
     const songLyrics = (dir, audio) => {
@@ -138,7 +139,7 @@
         lyricLine2.innerHTML = "";
         lyricLine3.innerHTML = "";
         lyricLine4.innerHTML = "";
-        fetch("https://dsphng.github.io/chronicallyonlinekaraoke/" + dir + "notes.json").then(res=>res.json()).then(data=>{lyricEvents = data;});
+        fetch(dir + "notes.json").then(res=>res.json()).then(data=>{lyricEvents = data;});
         const songUpdate = setInterval(function () {
             if (songPlaying) {
                 if (audio.currentTime >= lyricEvents[0][0][0][1]-offset-2 && init == false) {
@@ -184,19 +185,19 @@
                     if (index == lyricEvents[slide][line].length-1) {
                         if (line == lyricEvents[slide].length-1) {
                             if (slide == lyricEvents.length-1) {
-                                document.getElementById(line + "-" + index).className = "lyric-active";
+                                document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                                 songPlaying = false;
                             } else {
-                                document.getElementById(line + "-" + index).className = "lyric-active";
+                                document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                                 slideChange = true;
                             };
                         } else {
-                            document.getElementById(line + "-" + index).className = "lyric-active";
+                            document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                             line += 1;
                             index = 0;
                         };
                     } else {
-                        document.getElementById(line + "-" + index).className = "lyric-active";
+                        document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                         index += 1;
                     };
                 };
