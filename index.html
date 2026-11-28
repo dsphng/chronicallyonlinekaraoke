@@ -105,17 +105,17 @@
         await sleep(1);
         titleCard.className = "visible";
         player = new Audio(directory + "track.mp3");
-        songStart.addEventListener("click", function() {
+        songStart.onclick = function() {
             player.play();
             console.log(player);
             songLyrics(directory, player);
             songPlaying = true;
             titleCard.className = "invisible";
             lyricCard.className = "visible";
-            this.removeEventListener('click',arguments.callee,false);
             activeColor = songInfo.color;
+            songStart.onclick = undefined;
         });
-        menuButton.addEventListener("click", function(){
+        menuButton.onclick = function() {
             player.pause();
             document.querySelectorAll("audio").forEach(e => e.remove());
             selectWindow.className = "";
@@ -123,7 +123,8 @@
             titleCard.className = "invisible";
             lyricCard.className = "invisible";
             songPlaying = false;
-            this.removeEventListener('click',arguments.callee,false);
+            songStart.onclick = undefined;
+            menuButton.onclick = undefined;
         });
     };
 
@@ -139,7 +140,7 @@
         lyricLine2.innerHTML = "";
         lyricLine3.innerHTML = "";
         lyricLine4.innerHTML = "";
-        fetch(dir + "notes.json").then(res=>res.json()).then(data=>{lyricEvents = data;});
+        fetch("https://dsphng.github.io/chronicallyonlinekaraoke/" + dir + "notes.json").then(res=>res.json()).then(data=>{lyricEvents = data;});
         const songUpdate = setInterval(function () {
             if (songPlaying) {
                 if (audio.currentTime >= lyricEvents[0][0][0][1]-offset-2 && init == false) {
