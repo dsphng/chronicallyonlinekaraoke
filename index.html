@@ -67,6 +67,7 @@
     const lyricLine2 = document.querySelector("#line2");
     const lyricLine3 = document.querySelector("#line3");
     const lyricLine4 = document.querySelector("#line4");
+    var activeColor = "";
 
     var tracklist = [];
 
@@ -112,6 +113,7 @@
             titleCard.className = "invisible";
             lyricCard.className = "visible";
             songStart.onclick = undefined;
+            activeColor = songInfo.color;
         };
         menuButton.onclick = function() {
             player.pause();
@@ -184,19 +186,19 @@
                     if (index == lyricEvents[slide][line].length-1) {
                         if (line == lyricEvents[slide].length-1) {
                             if (slide == lyricEvents.length-1) {
-                                document.getElementById(line + "-" + index).className = "lyric-active";
+                                document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                                 songPlaying = false;
                             } else {
-                                document.getElementById(line + "-" + index).className = "lyric-active";
+                                document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                                 slideChange = true;
                             };
                         } else {
-                            document.getElementById(line + "-" + index).className = "lyric-active";
+                            document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                             line += 1;
                             index = 0;
                         };
                     } else {
-                        document.getElementById(line + "-" + index).className = "lyric-active";
+                        document.getElementById(line + "-" + index).style = "color:" + activeColor + ";";
                         index += 1;
                     };
                 };
