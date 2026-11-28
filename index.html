@@ -114,7 +114,7 @@
             lyricCard.className = "visible";
             activeColor = songInfo.color;
             songStart.onclick = undefined;
-        });
+        };
         menuButton.onclick = function() {
             player.pause();
             document.querySelectorAll("audio").forEach(e => e.remove());
